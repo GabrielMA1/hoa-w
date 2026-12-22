@@ -32,9 +32,9 @@ export function SiteLayout() {
       <a href="#main" className="sr-only z-50 rounded-control bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
         Skip to content
       </a>
-      <p className="bg-ink px-5 py-2 text-center text-[13px] text-white">
+      <aside aria-label="Preview notice" className="bg-ink px-5 py-2 text-center text-[13px] text-white">
         Preview store. Listings are samples, checkout is off.
-      </p>
+      </aside>
       <header className="sticky top-0 z-30 border-b border-g200 bg-white">
         <div className="wrap flex h-16 items-center gap-1 lg:gap-6">
           <button type="button" className={`${iconButton} -ml-2.5 lg:hidden`} aria-label="Open menu" onClick={() => setMenu(true)}>

@@ -103,8 +103,7 @@ function ProductForm({ product, onDone }: { product: AdminProduct | null; onDone
               {product.archived ? 'Restore' : 'Archive'}
             </Button>
             <Button
-              variant="ghost"
-              className="text-bad"
+              variant="danger"
               onClick={() => {
                 if (!confirming) return setConfirming(true);
                 remove('products', product.slug);

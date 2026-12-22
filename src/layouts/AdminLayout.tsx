@@ -55,9 +55,9 @@ export default function AdminLayout() {
             <span className="font-semibold">Admin</span>
             <Link to="/" className="ml-auto px-2 py-2 text-[15px] text-g600">Back to the store</Link>
           </header>
-          <p className="bg-accent-soft px-5 py-2.5 text-[14px] leading-snug md:px-8">
+          <aside aria-label="Demo notice" className="bg-accent-soft px-5 py-2.5 text-[14px] leading-snug md:px-8">
             <strong className="font-semibold">Demo admin, not secured.</strong> The data is invented. Changes stay in this tab, don’t affect the store, and reset when you reload.
-          </p>
+          </aside>
           <main className="mx-auto w-full max-w-6xl px-5 pt-7 pb-20 md:px-8 md:pt-9">
             <Suspense fallback={<div className="h-64 animate-pulse rounded-tile bg-g100" role="status" aria-label="Loading" />}>
               <Outlet />

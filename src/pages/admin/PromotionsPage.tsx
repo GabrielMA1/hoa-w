@@ -72,7 +72,7 @@ export default function PromotionsPage() {
           </div>
           <div className="flex gap-2.5 pt-2">
             <Button type="submit">{current ? 'Save changes' : 'Create promotion'}</Button>
-            {current && <Button variant="ghost" className="text-bad" onClick={() => { remove('promotions', current.id); open(null); }}>Delete</Button>}
+            {current && <Button variant="danger" onClick={() => { remove('promotions', current.id); open(null); }}>Delete</Button>}
           </div>
         </form>
       </Sheet>

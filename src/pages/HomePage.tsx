@@ -44,16 +44,16 @@ function Hero() {
           width={1000}
           height={900}
           fetchPriority="high"
-          className="mt-0 h-64 w-full object-cover object-[50%_70%] sm:h-88 lg:absolute lg:inset-0 lg:h-full lg:object-right"
+          className="mt-0 h-64 w-full object-cover object-[50%_70%] sm:h-88 lg:absolute lg:inset-0 lg:h-full lg:object-left"
         />
       </picture>
       <div className="wrap relative z-20 flex flex-col justify-center bg-white pt-9 pb-4 lg:min-h-[600px] lg:bg-transparent lg:py-16">
-        <div className="lg:w-[41%] lg:min-w-[470px]">
+        <div className="lg:w-[41%] lg:min-w-[440px]">
           <h1 className="text-[40px] leading-[1.03] tracking-[-0.04em] sm:text-[54px] xl:text-[66px]">Digital goods for the games you play</h1>
-          <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-g600">
+          <p className="mt-5 max-w-[440px] text-lg leading-relaxed text-g600">
             Keys, gift cards, top-ups and in-game items in one marketplace, listed only where the publisher allows it.
           </p>
-          <div className="mt-7 max-w-[470px]">
+          <div className="mt-7 max-w-[440px]">
             <SearchBox size="lg" />
           </div>
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-g600">

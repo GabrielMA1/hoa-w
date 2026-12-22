@@ -1,6 +1,7 @@
 import { categories } from './categories';
 import { games } from './games';
 import { products } from './products';
+import { sampleCustomers, sampleOrders } from './sample';
 
 export interface Meta {
   title: string;
@@ -33,6 +34,9 @@ export const routes: Record<string, Meta> = {
   '/register': hidden('Create an account'),
   '/account': hidden('Your account'),
   '/account/orders': hidden('Orders'),
+  ...Object.fromEntries(
+    sampleOrders.filter((o) => o.customerId === sampleCustomers[0]?.id).map((o) => [`/account/orders/${o.id}`, hidden(`Order ${o.id}`)]),
+  ),
   '/admin': hidden('Admin overview'),
   '/admin/products': hidden('Admin products'),
   '/admin/orders': hidden('Admin orders'),
@@ -51,7 +55,5 @@ export const notFoundMeta: Meta = hidden('Page not found');
 
 export function metaFor(pathname: string): Meta {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  if (routes[path]) return routes[path];
-  if (path.startsWith('/account/orders/')) return hidden('Order');
-  return notFoundMeta;
+  return routes[path] ?? notFoundMeta;
 }

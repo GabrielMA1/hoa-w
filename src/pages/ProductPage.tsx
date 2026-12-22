@@ -31,7 +31,7 @@ function Gallery({ product }: { product: Product }) {
             aria-label={`Show image ${i + 1} of ${images.length}`}
             aria-pressed={i === index}
             onClick={() => setIndex(i)}
-            className={`overflow-hidden rounded-control ring-2 transition-shadow ${i === index ? 'ring-ink' : 'ring-transparent hover:ring-g300'}`}
+            className={`overflow-hidden rounded-control bg-g100 ring-2 transition-shadow ${i === index ? 'ring-ink' : 'ring-transparent hover:ring-g300'}`}
           >
             <Picture src={img.src} alt="" className="h-18 w-18 object-cover sm:h-20 sm:w-20" />
           </button>

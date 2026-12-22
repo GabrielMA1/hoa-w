@@ -20,7 +20,7 @@ export default function OrderPage() {
         <OrderStatusTag status={order.status} />
       </div>
       <div className="mt-8 grid gap-12 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
-        <div>
+        <div className="min-w-0">
           <ul className="divide-y divide-g200 border-y border-g200">
             {order.lines.map((l) => {
               const p = getProduct(l.productSlug);

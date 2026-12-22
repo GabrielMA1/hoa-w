@@ -16,7 +16,7 @@ export function Picture({ src, alt, className = '', eager = false, width, height
   const [failed, setFailed] = useState(false);
   if (failed || !src) {
     return (
-      <span className={`flex items-center justify-center bg-g100 text-g300 ${className}`} role="img" aria-label={alt || undefined}>
+      <span className={`flex items-center justify-center bg-g100 text-g300 ${className}`} {...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': true })}>
         <LogoMark className="h-10 w-10" />
       </span>
     );
@@ -29,7 +29,7 @@ export function Picture({ src, alt, className = '', eager = false, width, height
       height={height}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
-      decoding="async"
+      decoding={eager ? 'sync' : 'async'}
       onError={() => setFailed(true)}
       className={className}
     />

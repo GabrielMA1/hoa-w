@@ -127,7 +127,8 @@ export function Listing({ game }: { game?: string }) {
         <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2 pb-6 pl-0.5">{panel}</div>
       </aside>
       <div className="min-w-0">
-        <div className="flex items-center justify-between gap-3">
+        <h2 className="sr-only">Products</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-[15px] whitespace-nowrap text-g600" role="status">{plural(results.length, 'product')}</p>
           <div className="flex items-center gap-2">
             <Button variant="secondary" size="sm" className="h-11 lg:hidden" onClick={() => setSheet(true)}>

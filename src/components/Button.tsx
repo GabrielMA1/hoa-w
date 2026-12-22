@@ -1,13 +1,14 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router-dom';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'inverse';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'inverse';
 type Size = 'sm' | 'md' | 'lg';
 
 const variants: Record<Variant, string> = {
   primary: 'bg-ink text-white hover:bg-charcoal disabled:bg-g200 disabled:text-g500',
   secondary: 'bg-white text-ink ring-1 ring-inset ring-g300 hover:bg-g50 hover:ring-g400 disabled:text-g400 disabled:ring-g200',
   ghost: 'text-ink hover:bg-g100 disabled:text-g400',
+  danger: 'text-bad hover:bg-g100 disabled:text-g400',
   inverse: 'bg-white text-ink hover:bg-g100',
 };
 const sizes: Record<Size, string> = {

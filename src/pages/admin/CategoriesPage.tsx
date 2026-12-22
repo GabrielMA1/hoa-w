@@ -67,7 +67,7 @@ export default function CategoriesPage() {
           <div className="flex gap-2.5 pt-2">
             <Button type="submit">{current ? 'Save changes' : 'Create category'}</Button>
             {current && (
-              <Button variant="ghost" className="text-bad" disabled={count(current.id) > 0} onClick={() => { remove('categories', current.id); open(null); }}>Delete</Button>
+              <Button variant="danger" disabled={count(current.id) > 0} onClick={() => { remove('categories', current.id); open(null); }}>Delete</Button>
             )}
           </div>
           {current && count(current.id) > 0 && <p className="text-sm text-g500">Move or archive its products before deleting this category.</p>}

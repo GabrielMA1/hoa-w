@@ -11,7 +11,7 @@ export default function AccountPage() {
   const open = orders.find((o) => o.status === 'processing');
   return (
     <div className="grid gap-12 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
-      <div>
+      <div className="min-w-0">
         <h1 className="text-[32px] leading-tight md:text-[40px]">Hello, {customer.name.split(' ')[0]}</h1>
         {open && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-ink p-6 text-white md:p-7">

@@ -100,7 +100,11 @@ export default function ProductPage() {
   const game = getGame(product.gameSlug);
   const category = getCategory(product.categoryId);
   const seller = getSeller(bestOffer(product).sellerId);
-  const related = products.filter((p) => p.gameSlug === product.gameSlug && p.slug !== product.slug).slice(0, 4);
+  const others = products.filter((p) => p.slug !== product.slug);
+  const related = [
+    ...others.filter((p) => p.gameSlug === product.gameSlug),
+    ...others.filter((p) => p.gameSlug !== product.gameSlug && p.categoryId === product.categoryId),
+  ].slice(0, 4);
 
   return (
     <div className="wrap pt-6 pb-20 md:pb-28">
@@ -145,9 +149,9 @@ export default function ProductPage() {
       </div>
       {related.length > 0 && (
         <section className="mt-16 md:mt-20">
-          <h2 className="text-[26px]">More for {game?.name}</h2>
+          <h2 className="text-[26px]">You may also like</h2>
           <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-9 md:gap-x-5 lg:grid-cols-4">
-            {related.map((p) => <ProductCard key={p.slug} product={p} showGame={false} />)}
+            {related.map((p) => <ProductCard key={p.slug} product={p} />)}
           </div>
         </section>
       )}

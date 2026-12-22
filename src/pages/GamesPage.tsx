@@ -17,7 +17,7 @@ export default function GamesPage() {
             <li key={g.slug}>
               <Link to={`/games/${g.slug}`} className="group block">
                 <span className="block overflow-hidden rounded-tile bg-g100">
-                  <Picture src={g.image} alt="" className="aspect-[8/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                  <Picture src={g.image} alt="" sizes="(width >= 64rem) 410px, (width >= 40rem) 50vw, 100vw" className="aspect-[8/5] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
                 </span>
                 <span className="mt-3.5 flex items-baseline justify-between gap-4">
                   <span className="text-xl font-semibold tracking-tight">{g.name}</span>

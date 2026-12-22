@@ -60,7 +60,7 @@ export const policies: Record<PolicyId, Policy> = {
       },
       { heading: 'ROB RUN', body: ['Kefir’s published rules prohibit selling ROB RUN accounts, items and virtual currency. There are no ROB RUN listings, and none will be added without authorization from Kefir.'] },
       { heading: 'Honest listings', body: ['Each listing must state the seller, platform, region and delivery method. Ratings, sales counts and badges are shown only when they come from real orders.'] },
-      { heading: 'Independent sellers', body: ['Only HallOfAccs lists products at present. If other sellers are admitted, the requirements for them will be added here first.'] },
+      { heading: 'Who can sell', body: ['Only HallOfAccs lists products.'] },
     ],
   },
 };

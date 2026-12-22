@@ -1,5 +1,5 @@
 import { Menu, ShoppingBag, User } from 'lucide-react';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { CartDrawer } from '@/components/CartDrawer';
 import { Footer } from '@/components/Footer';
@@ -26,6 +26,19 @@ export function SiteLayout() {
   const { count, setOpen } = useCart();
   const [menu, setMenu] = useState(false);
   const isHome = pathname === '/';
+  const [heroSearch, setHeroSearch] = useState(true);
+
+  // The homepage has its own large search box; the header takes over once that scrolls away.
+  useEffect(() => {
+    const target = isHome ? document.getElementById('hero-search') : null;
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => entry && setHeroSearch(entry.isIntersecting), { rootMargin: '-64px 0px 0px' });
+    observer.observe(target);
+    return () => {
+      observer.disconnect();
+      setHeroSearch(true);
+    };
+  }, [isHome]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -48,13 +61,13 @@ export function SiteLayout() {
               <NavLink
                 key={n.to}
                 to={n.to}
-                className={({ isActive }) => `rounded-control px-3 py-2 text-[15px] transition-colors hover:text-ink ${isActive ? 'font-medium text-ink' : 'text-g600'}`}
+                className={({ isActive }) => `rounded-control px-3 py-2 text-[15px] whitespace-nowrap transition-colors hover:text-ink ${isActive ? 'font-medium text-ink' : 'text-g600'}`}
               >
                 {n.label}
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto hidden w-full max-w-sm md:block">{!isHome && <SearchBox />}</div>
+          <div className="ml-auto hidden w-full max-w-sm md:block">{(!isHome || !heroSearch) && <SearchBox />}</div>
           <div className="ml-auto flex items-center md:ml-0">
             <Link to="/login" className="hidden h-11 items-center rounded-control px-3 text-[15px] font-medium whitespace-nowrap hover:bg-g100 sm:flex">
               Sign in

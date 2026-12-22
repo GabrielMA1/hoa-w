@@ -7,6 +7,8 @@ export interface Meta {
   title: string;
   description: string;
   noindex?: boolean;
+  /** Main image, preloaded when the page is opened directly. */
+  image?: string;
 }
 
 const suffix = ' | HallOfAccs';
@@ -45,9 +47,12 @@ export const routes: Record<string, Meta> = {
   '/admin/customers': hidden('Admin customers'),
   '/admin/promotions': hidden('Admin promotions'),
   '/admin/analytics': hidden('Admin analytics'),
-  ...Object.fromEntries(games.map((g) => [`/games/${g.slug}`, { ...shown(g.name, g.description), noindex: g.sample }])),
+  ...Object.fromEntries(games.map((g) => [`/games/${g.slug}`, { ...shown(g.name, g.description), noindex: g.sample, image: g.image }])),
   ...Object.fromEntries(
-    products.map((p) => [`/product/${p.slug}`, hidden(`${p.name}, ${games.find((g) => g.slug === p.gameSlug)?.name ?? ''}`, p.summary)]),
+    products.map((p) => [
+      `/product/${p.slug}`,
+      { ...hidden(`${p.name}, ${games.find((g) => g.slug === p.gameSlug)?.name ?? ''}`, p.summary), image: p.images[0]?.src },
+    ]),
   ),
 };
 

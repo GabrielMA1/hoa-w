@@ -1,6 +1,6 @@
 import { useState, type ReactNode, type SubmitEvent } from 'react';
 import { ButtonLink, Button } from './Button';
-import { TextField } from './Form';
+import { focusFirstError, TextField } from './Form';
 import { LogoMark } from './Logo';
 import { Notice } from './Notices';
 
@@ -27,6 +27,7 @@ export function AuthForm({ mode, title, footer }: Props) {
     const ok = Object.keys(next).length === 0;
     setChecked(ok);
     if (ok) e.currentTarget.reset();
+    else focusFirstError(e.currentTarget);
   };
 
   return (

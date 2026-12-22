@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, ButtonLink } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
-import { TextField } from '@/components/Form';
+import { focusFirstError, TextField } from '@/components/Form';
 import { Notice } from '@/components/Notices';
 import { OrderSummary } from '@/components/OrderSummary';
 import { getGame } from '@/data/catalog';
@@ -43,6 +43,7 @@ export default function CheckoutPage() {
           const ok = /^\S+@\S+\.\S+$/.test(email);
           setError(ok ? '' : 'Enter an email address, such as name@example.com.');
           setFinished(ok);
+          focusFirstError(e.currentTarget);
         }}
         className="mt-10 grid gap-10 lg:grid-cols-[1fr_380px] lg:gap-16"
       >

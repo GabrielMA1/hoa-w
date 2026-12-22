@@ -37,8 +37,8 @@ export default function GamePage() {
   return (
     <>
       <div className="relative bg-ink text-white">
-        <Picture src={game.image} alt="" eager className="absolute inset-0 h-full w-full object-cover object-[50%_60%]" />
-        <span className="absolute inset-0 bg-linear-to-t from-ink via-ink/55 to-ink/10 md:bg-linear-to-r md:from-ink/90 md:via-ink/50 md:to-transparent" aria-hidden="true" />
+        <Picture src={game.image} alt="" eager sizes="(width >= 48rem) 100vw, 850px" className="absolute inset-0 h-full w-full object-cover object-[50%_60%]" />
+        <span className="absolute inset-0 bg-linear-to-t from-ink via-ink/65 to-ink/20 md:bg-linear-to-r md:from-ink/90 md:via-ink/50 md:to-transparent" aria-hidden="true" />
         <div className="wrap relative flex min-h-[380px] flex-col justify-end py-9 md:min-h-[440px] md:py-12">
           <p className="text-white/85">{game.sample ? `${game.genre}, sample title` : `${game.genre} by ${game.publisher}`}</p>
           <h1 className="mt-1 text-[42px] leading-none tracking-[-0.035em] md:text-[72px]">{game.name}</h1>

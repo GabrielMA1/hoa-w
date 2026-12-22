@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { site } from '@/data/site';
 import { Button } from './Button';
-import { SelectField, TextArea, TextField } from './Form';
+import { focusFirstError, SelectField, TextArea, TextField } from './Form';
 import { Notice } from './Notices';
 
 export function ContactForm({ topics }: { topics: string[] }) {
@@ -27,6 +27,7 @@ export function ContactForm({ topics }: { topics: string[] }) {
         if (!/^\S+@\S+\.\S+$/.test(String(data.get('email')))) next.email = 'Enter an email address, such as name@example.com.';
         if (String(data.get('message')).trim().length < 10) next.message = 'Tell us a little more, at least 10 characters.';
         setErrors(next);
+        focusFirstError(e.currentTarget);
         setDone(Object.keys(next).length === 0);
       }}
       className="space-y-5"

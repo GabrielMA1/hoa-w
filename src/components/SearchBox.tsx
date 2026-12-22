@@ -2,6 +2,7 @@ import { Search, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type SubmitEvent } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { suggest } from '@/data/catalog';
+import { plural } from '@/data/format';
 import { Picture } from './Picture';
 
 export function SearchBox({ size = 'md' }: { size?: 'md' | 'lg' }) {
@@ -120,6 +121,9 @@ export function SearchBox({ size = 'md' }: { size?: 'md' | 'lg' }) {
         )}
       </div>
 
+      <p role="status" className="sr-only">
+        {showing && (items.length > 0 ? `${plural(items.length, 'suggestion')}. Use the arrow keys to choose.` : 'No suggestions.')}
+      </p>
       {showing && (
         <div className="absolute inset-x-0 top-full z-40 mt-2 overflow-hidden rounded-tile bg-white p-1.5 shadow-[0_24px_48px_-16px_rgb(12_14_19/0.3)] ring-1 ring-g200">
           {items.length > 0 ? (
@@ -135,7 +139,7 @@ export function SearchBox({ size = 'md' }: { size?: 'md' | 'lg' }) {
                   onClick={() => go(s.to)}
                   className={`flex items-center gap-3 rounded-lg p-2 ${i === active ? 'bg-g100' : ''}`}
                 >
-                  <Picture src={s.image} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" />
+                  <Picture src={s.image} alt="" sizes="70px" className="h-11 w-11 shrink-0 rounded-lg object-cover" />
                   <span className="min-w-0">
                     <span className="block truncate text-[15px] font-medium">{s.label}</span>
                     <span className="block truncate text-sm text-g500">{s.detail}</span>

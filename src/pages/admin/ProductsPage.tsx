@@ -2,7 +2,7 @@ import { ImageUp, Plus } from 'lucide-react';
 import { useState, type SubmitEvent } from 'react';
 import { AdminHead, DataTable, slugify, StateTag, TableSearch, Tabs, uniqueKey } from '@/components/AdminKit';
 import { Button } from '@/components/Button';
-import { SelectField, TextArea, TextField } from '@/components/Form';
+import { focusFirstError, SelectField, TextArea, TextField } from '@/components/Form';
 import { Picture } from '@/components/Picture';
 import { Sheet } from '@/components/Sheet';
 import { bestOffer } from '@/data/catalog';
@@ -30,7 +30,7 @@ function ProductForm({ product, onDone }: { product: AdminProduct | null; onDone
     if (!text('price') || !(price > 0)) next.price = 'Enter a price above 0.';
     if (!text('stock') || !Number.isInteger(stock) || stock < 0) next.stock = 'Enter a whole number, 0 or more.';
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) return focusFirstError(e.currentTarget);
 
     const slug = product?.slug ?? uniqueKey(slugify(`${text('game')} ${text('name')}`), products.map((p) => p.slug));
     save(

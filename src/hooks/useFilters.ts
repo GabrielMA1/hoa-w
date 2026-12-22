@@ -2,6 +2,9 @@ import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { categories, games, sortOptions, type Filters, type SortKey } from '@/data/catalog';
 
+/** Products shown at first, and added by each "Show more". */
+export const PAGE_SIZE = 12;
+
 const parsePrice = (v: string | null) => {
   if (v === null || v.trim() === '') return null;
   const n = Number(v);
@@ -36,7 +39,7 @@ export function useFilters(lockedGame?: string) {
       if (next.max !== null) out.set('max', String(next.max));
       if (next.inStock) out.set('stock', '1');
       if (next.sort !== 'featured') out.set('sort', next.sort);
-      setParams(out, { replace: true, preventScrollReset: true });
+      setParams(out, { replace: true, preventScrollReset: true, flushSync: true });
     },
     [filters, lockedGame, setParams],
   );
@@ -46,5 +49,13 @@ export function useFilters(lockedGame?: string) {
     [update],
   );
 
-  return { filters, update, reset };
+  // Kept in the query string too, so Back returns to the same list. `update` drops it.
+  const shown = Math.max(PAGE_SIZE, Math.trunc(Number(params.get('show'))) || 0);
+  const showMore = useCallback(() => {
+    const out = new URLSearchParams(params);
+    out.set('show', String(shown + PAGE_SIZE));
+    setParams(out, { replace: true, preventScrollReset: true, flushSync: true });
+  }, [params, shown, setParams]);
+
+  return { filters, update, reset, shown, showMore };
 }

@@ -1,5 +1,10 @@
 import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 
+/** Call after setting errors: moves focus to the first field that needs attention. */
+export function focusFirstError(form: HTMLFormElement) {
+  requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+}
+
 const control =
   'w-full rounded-control bg-white px-3.5 text-base md:text-[15px] ring-1 ring-inset ring-g300 outline-none transition-shadow placeholder:text-g500 hover:ring-g400 focus:ring-2 focus:ring-accent aria-invalid:ring-bad';
 

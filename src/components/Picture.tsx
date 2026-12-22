@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { asset } from '@/data/site';
+import { asset, gameImageSet } from '@/data/site';
 import { LogoMark } from './Logo';
 
 interface Props {
@@ -7,12 +7,14 @@ interface Props {
   alt: string;
   className?: string;
   eager?: boolean;
+  /** Rendered width, so game artwork loads at a fitting size. */
+  sizes?: string;
   width?: number;
   height?: number;
 }
 
 /** Image with a branded fallback, used for every catalog image. */
-export function Picture({ src, alt, className = '', eager = false, width, height }: Props) {
+export function Picture({ src, alt, className = '', eager = false, sizes, width, height }: Props) {
   const [failed, setFailed] = useState(false);
   if (failed || !src) {
     return (
@@ -24,6 +26,8 @@ export function Picture({ src, alt, className = '', eager = false, width, height
   return (
     <img
       src={/^(blob|data):/.test(src) ? src : asset(src)}
+      srcSet={sizes && gameImageSet(src)}
+      sizes={sizes}
       alt={alt}
       width={width}
       height={height}

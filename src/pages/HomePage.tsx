@@ -53,7 +53,7 @@ function Hero() {
           <p className="mt-5 max-w-[440px] text-lg leading-relaxed text-g600">
             Keys, gift cards, top-ups and in-game items in one marketplace, listed only where the publisher allows it.
           </p>
-          <div className="mt-7 max-w-[440px]">
+          <div id="hero-search" className="mt-7 max-w-[440px]">
             <SearchBox size="lg" />
           </div>
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-g600">
@@ -80,7 +80,7 @@ function FeaturedGames() {
             to={`/games/${g.slug}`}
             className={`group relative overflow-hidden rounded-tile bg-ink text-white ${i === 0 ? 'col-span-2 row-span-2 max-md:row-span-1' : ''}`}
           >
-            <Picture src={g.image} alt="" className="absolute inset-0 h-full w-full object-cover object-[68%_50%] transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            <Picture src={g.image} alt="" sizes={i === 0 ? '(width >= 48rem) 830px, 100vw' : '(width >= 48rem) 400px, 304px'} className="absolute inset-0 h-full w-full object-cover object-[68%_50%] transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
             <span className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-ink/85 to-transparent" aria-hidden="true" />
             <span className="absolute inset-x-0 bottom-0 block p-4 md:p-5">
               <span className={`block font-semibold tracking-tight ${i === 0 ? 'text-2xl md:text-[32px]' : 'text-lg leading-tight md:text-xl'}`}>{g.name}</span>
@@ -92,7 +92,7 @@ function FeaturedGames() {
       </div>
       {closedGames.map((g) => (
         <Link key={g.slug} to={`/games/${g.slug}`} className="group mt-4 flex items-center gap-4 rounded-tile bg-g50 p-3 pr-5 transition-colors hover:bg-g100">
-          <Picture src={g.image} alt="" className="h-14 w-20 shrink-0 rounded-lg object-cover" />
+          <Picture src={g.image} alt="" sizes="90px" className="h-14 w-20 shrink-0 rounded-lg object-cover" />
           <span className="min-w-0 flex-1 text-[15px] leading-snug">
             <span className="font-medium">Looking for {g.name}?</span>{' '}
             <span className="text-g600">{g.publisher}’s rules don’t allow resale, so there are no listings. See what that means.</span>

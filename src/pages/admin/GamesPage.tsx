@@ -52,7 +52,7 @@ export default function GamesPage() {
             head: 'Game',
             cell: (g) => (
               <span className="flex items-center gap-3">
-                <Picture src={g.image} alt="" className="h-11 w-16 shrink-0 rounded-lg object-cover" />
+                <Picture src={g.image} alt="" sizes="70px" className="h-11 w-16 shrink-0 rounded-lg object-cover" />
                 <span><span className="block font-medium">{g.name}</span><span className="block text-sm text-g500">{g.genre}</span></span>
               </span>
             ),

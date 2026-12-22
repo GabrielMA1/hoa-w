@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation, useNavigationType } from 'react-router-dom';
 import { metaFor, notFoundMeta, type Meta } from '@/data/meta';
 
@@ -23,20 +23,27 @@ export function applyMeta(meta: Meta) {
   setTag('meta[name="robots"]', named('robots'), meta.noindex ? 'noindex' : null);
 }
 
-/** Keeps the title and tags in step with the route, and scrolls to the top or to the hash. */
+/** Keeps the title and tags in step with the route, and moves scroll and focus to the new page. */
 export function useRouteEffects() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const navigation = useNavigationType();
+  const previous = useRef<{ key: string; pathname: string } | null>(null);
 
   useEffect(() => applyMeta(metaFor(pathname)), [pathname]);
 
   useEffect(() => {
-    if (hash) {
-      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
-    } else if (navigation !== 'POP') {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname, hash, navigation]);
+    const from = previous.current;
+    if (from?.key === key) return;
+    previous.current = { key, pathname };
+    const moved = from !== null && from.pathname !== pathname;
+
+    // Filters replace the current entry on the same path, so they keep the scroll position.
+    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    else if (navigation === 'PUSH' || (navigation === 'REPLACE' && moved)) window.scrollTo(0, 0);
+
+    // Without a page load, keyboard and screen reader users would stay on the old link.
+    if (moved) document.getElementById('main')?.focus({ preventScroll: true });
+  }, [key, pathname, hash, navigation]);
 }
 
 /** For pages that only learn on render that their record does not exist. */

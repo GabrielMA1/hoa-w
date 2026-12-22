@@ -18,7 +18,7 @@ export const buyingFaq: Question[] = [
   },
   {
     q: 'Who sells the products?',
-    a: 'HallOfAccs does. If other sellers join later, their name will appear on every listing they own.',
+    a: 'HallOfAccs does. The seller is named on every listing.',
   },
 ];
 
